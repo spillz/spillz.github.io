@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mission geometry comparison</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="comparison.css">
+</head>
+<body>
+  <main class="comparison-shell">
+    <header class="compare-topbar glass">
+      <div><p class="eyebrow">Deadly Shadows → Thief II</p><h1 id="comparison-title">Mission comparison</h1></div>
+      <div class="top-actions">
+        <button id="first-person" type="button">First person</button>
+        <button id="projection" type="button">Orthographic</button>
+        <button id="fit-source" type="button">Fit source</button>
+        <button id="fit-demake" type="button">Fit demake</button>
+      </div>
+    </header>
+
+    <section class="view-grid">
+      <article class="comparison-pane" data-pane="source">
+        <canvas aria-label="Original T3 mission wireframe"></canvas>
+        <header class="pane-title glass"><p>Original T3</p><h2></h2><small class="summary"></small></header>
+        <aside class="pane-controls glass">
+          <div class="compact-layers">
+            <label><input class="show-mesh" type="checkbox" checked><span class="swatch mesh"></span><span class="mesh-label">Rendered geometry</span></label>
+            <label title="Source BSP cells and their portal apertures"><input class="show-cells" type="checkbox" checked><span class="swatch cells"></span><span>Cells</span></label>
+            <label class="structural-row" title="Retained structural mesh surfaces in the source map"><input class="show-structural" type="checkbox"><span class="swatch structural"></span><span>Structural meshes</span></label>
+            <label class="collision-row"><input class="show-collision" type="checkbox"><span class="swatch collision"></span><span>Collision</span></label>
+            <label><input class="show-surfaces" type="checkbox"><span class="swatch surfaces"></span><span>Active-cell surfaces</span></label>
+            <label class="isolate-row"><input class="isolate" type="checkbox"><span>Isolate selected</span></label>
+          </div>
+          <label class="compact-opacity">Surface opacity <input class="surface-opacity" type="range" min="0.05" max="1" step="0.05" value="0.45"><output>45%</output></label>
+          <div class="cell-row"><button class="previous" type="button">−</button><label>Cell <input class="cell-number" type="number" min="1" step="1"></label><button class="next" type="button">+</button></div>
+          <dl class="compact-stats"><div><dt>ID</dt><dd class="cell-id"></dd></div><div><dt>Faces</dt><dd class="faces"></dd></div><div><dt>Portals</dt><dd class="portals"></dd></div></dl>
+          <div class="pane-actions"><button class="focus" type="button">Focus</button><button class="locate" type="button">Locate in demake</button></div>
+          <output class="locate-status"></output>
+        </aside>
+      </article>
+
+      <article class="comparison-pane" data-pane="demake">
+        <canvas aria-label="Compiled NewDark mission wireframe"></canvas>
+        <header class="pane-title glass"><p>Compiled NewDark</p><h2></h2><small class="summary"></small></header>
+        <aside class="pane-controls glass">
+          <div class="compact-layers">
+            <label><input class="show-mesh" type="checkbox" checked><span class="swatch mesh"></span><span class="mesh-label">Rendered geometry</span></label>
+            <label title="Compiled NewDark cells and their portal apertures"><input class="show-cells" type="checkbox" checked><span class="swatch cells"></span><span>Cells</span></label>
+            <label class="structural-row" title="Structural meshes that remain objects in the compiled mission"><input class="show-structural" type="checkbox" checked><span class="swatch structural"></span><span>Structural meshes</span></label>
+            <label class="collision-row"><input class="show-collision" type="checkbox"><span class="swatch collision"></span><span>Collision</span></label>
+            <label><input class="show-surfaces" type="checkbox"><span class="swatch surfaces"></span><span>Active-cell surfaces</span></label>
+            <label class="isolate-row"><input class="isolate" type="checkbox"><span>Isolate selected</span></label>
+          </div>
+          <label class="compact-opacity">Surface opacity <input class="surface-opacity" type="range" min="0.05" max="1" step="0.05" value="0.45"><output>45%</output></label>
+          <div class="cell-row"><button class="previous" type="button">−</button><label>Cell <input class="cell-number" type="number" min="1" step="1"></label><button class="next" type="button">+</button></div>
+          <dl class="compact-stats"><div><dt>ID</dt><dd class="cell-id"></dd></div><div><dt>Faces</dt><dd class="faces"></dd></div><div><dt>Portals</dt><dd class="portals"></dd></div></dl>
+          <div class="pane-actions"><button class="focus" type="button">Focus</button><button class="locate" type="button">Locate in source</button></div>
+          <output class="locate-status"></output>
+        </aside>
+      </article>
+    </section>
+
+    <footer class="compare-footer glass">
+      <div class="slice-control"><span>Shared Z slice</span><output id="z-min-value"></output><input id="z-min" type="range" step="0.25"><input id="z-max" type="range" step="0.25"><output id="z-max-value"></output><button id="reset-slice" type="button">Source height</button></div>
+      <span id="navigation-help">Drag orbit · Shift-drag pan · wheel zoom</span>
+      <output id="camera-readout"></output>
+    </footer>
+    <div id="loading" class="loading">Loading comparison geometry…</div>
+    <div id="error" class="error" hidden></div>
+  </main>
+  <script src="mission-comparison.js"></script>
+  <script src="wireframe-renderer.js"></script>
+  <script src="comparison.js"></script>
+</body>
+</html>
