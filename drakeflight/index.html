@@ -7,9 +7,9 @@
     <link rel="icon" type="image/svg+xml" sizes="any" href="/drakeflight/favicon.svg" />
     <meta name="description" content="Ride the last ember. A procedural dragon-flight roguelike." />
     <title>Drakeflight · Tales of Flame</title>
-    <script type="module" crossorigin src="/drakeflight/assets/index-BysYB-eG.js"></script>
-    <link rel="modulepreload" crossorigin href="/drakeflight/assets/three-H_XYZcUv.js">
-    <link rel="stylesheet" crossorigin href="/drakeflight/assets/index-D6cxJ1zo.css">
+    <script type="module" crossorigin src="/drakeflight/assets/index-CeUn9hqo.js"></script>
+    <link rel="modulepreload" crossorigin href="/drakeflight/assets/three-lNasEO47.js">
+    <link rel="stylesheet" crossorigin href="/drakeflight/assets/index-DkQfxYmS.css">
   </head>
   <body>
     <canvas id="world" aria-label="Three dimensional dragon flight game"></canvas>
@@ -35,7 +35,12 @@
           One knight. One dragon. A kingdom overrun.<br />Take wing, forge your power, and bring
           hope<br />to a land on the edge of fire.
         </p>
-        <button id="start" class="primary">TAKE FLIGHT <span>✦</span></button>
+        <div class="mode-actions">
+          <button id="start" class="primary" title="Start the daily roguelike">
+            TAKE FLIGHT <span>✦</span>
+          </button>
+          <button id="start-sandbox" class="secondary">SANDBOX · FREE FLIGHT</button>
+        </div>
         <div class="menu-actions">
           <button id="guide">FIELD GUIDE</button><span>/</span
           ><button id="settings">SETTINGS</button><span>/</span
@@ -63,7 +68,18 @@
         </div>
         <div class="run-stats">
           <span id="weather-label">☀ GOLDEN HOUR</span><b id="score">0000 <small>RENOWN</small></b
-          ><button id="pause-button" aria-label="Pause">Ⅱ</button>
+          ><button id="photo-button" aria-label="Photo mode (F2)" title="Photo mode (F2)">
+            PHOTO
+          </button>
+          <button id="pause-button" aria-label="Pause">Ⅱ</button>
+          <button
+            id="sandbox-button"
+            class="hidden"
+            aria-label="Sandbox controls (F4)"
+            title="Sandbox controls (F4)"
+          >
+            SANDBOX
+          </button>
         </div>
       </div>
       <section id="objective">
@@ -143,16 +159,38 @@
         </div>
       </div>
       <div id="control-hint">
-        WASD / LS fly · Mouse / RS aim + orbit · R / R3 recenter · Z / B brake · E / X lance
+        WASD / LS fly · Mouse / RS aim · Wheel / D-pad ↑↓ zoom · R / R3 recenter · F2 / View photo
       </div>
       <div id="tutorial"></div>
       <div id="gamepad-status"></div>
     </div>
+    <section id="photo-mode" class="hidden" aria-label="Photo mode">
+      <div class="eyebrow">PHOTO MODE · TIME FROZEN</div>
+      <p>
+        Left drag: orbit · Right drag: pan · Wheel: zoom · R: reset · .: advance frame · F2 / Esc:
+        exit
+      </p>
+      <p>Gamepad: RS orbit · LS pan · RT / LT zoom in / out · D-pad ↑ / ↓ zoom</p>
+      <p>A download · X copy · Y advance frame · R3 reset · B / Start / View exit</p>
+      <div class="photo-actions">
+        <button id="photo-copy" class="secondary">COPY PNG · C</button>
+        <button id="photo-download" class="primary">DOWNLOAD PNG</button>
+        <button id="photo-reset" class="secondary">RESET VIEW · R</button>
+        <button id="photo-step" class="secondary">ADVANCE FRAME · . / Y</button>
+        <button id="photo-exit" class="secondary">RESUME FLIGHT · F2</button>
+      </div>
+      <p id="photo-status" role="status" aria-live="polite"></p>
+    </section>
     <div id="modal" class="hidden" role="dialog" aria-modal="true">
       <div class="modal-panel">
-        <button id="close-modal" class="close" aria-label="Close">×</button>
+        <button id="close-modal" class="close" aria-label="Close" data-gamepad-last>×</button>
         <div id="modal-content"></div>
       </div>
     </div>
+    <aside id="performance-overlay" class="hidden" aria-label="Performance diagnostics">
+      <strong>PERFORMANCE · F10 TO HIDE</strong>
+      <pre id="performance-values"></pre>
+      <small>0.5 s averages · CPU work includes render submission, not GPU timing.</small>
+    </aside>
   </body>
 </html>
