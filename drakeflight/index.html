@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#122a29" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/drakeflight/favicon.svg" />
+    <meta name="description" content="Ride the last ember. A procedural dragon-flight roguelike." />
+    <title>Drakeflight · Tales of Flame</title>
+    <script type="module" crossorigin src="/drakeflight/assets/index-Bvff-DeV.js"></script>
+    <link rel="modulepreload" crossorigin href="/drakeflight/assets/three-H_XYZcUv.js">
+    <link rel="stylesheet" crossorigin href="/drakeflight/assets/index-D6cxJ1zo.css">
+  </head>
+  <body>
+    <canvas id="world" aria-label="Three dimensional dragon flight game"></canvas>
+    <div id="vignette"></div>
+    <div id="damage-flash"></div>
+    <div id="loading">
+      <span class="eyebrow">DRAKEFLIGHT</span>
+      <h2>Waking the realm</h2>
+      <div class="loading-line"></div>
+      <p>Shaping mountains. Summoning dragons.</p>
+    </div>
+    <main id="menu" class="hidden">
+      <div class="menu-top">
+        <span class="brand-mark">♜</span><span>LANDS UNDER FIRE</span
+        ><span class="version">VOL. I / THE LAST RIDER</span>
+      </div>
+      <div class="hero">
+        <div class="eyebrow"><i></i> A LAND WORTH FIGHTING FOR</div>
+        <h1>DRAKE<span>FLIGHT</span></h1>
+        <div class="title-rule"></div>
+        <h2>The sky is yours.<br />What will you leave in the ashes?</h2>
+        <p>
+          One knight. One dragon. A kingdom overrun.<br />Take wing, forge your power, and bring
+          hope<br />to a land on the edge of fire.
+        </p>
+        <button id="start" class="primary">TAKE FLIGHT <span>✦</span></button>
+        <div class="menu-actions">
+          <button id="guide">FIELD GUIDE</button><span>/</span
+          ><button id="settings">SETTINGS</button><span>/</span
+          ><button id="credits">CREDITS</button>
+        </div>
+      </div>
+      <div class="landmark">
+        <span>THE REALM</span><b>Ashvale Reach</b>
+        <p>48° N &nbsp; / &nbsp; WHERE LEGENDS TAKE WING</p>
+      </div>
+      <footer>
+        <span><i class="live-dot"></i> <span id="world-day">DAILY PROCEDURAL REALM</span></span
+        ><span>KEYBOARD + MOUSE &nbsp; / &nbsp; GAMEPAD READY</span>
+      </footer>
+    </main>
+    <div id="hud" class="hidden">
+      <div class="hud-top">
+        <div class="realm">
+          <div class="small-emblem">♜</div>
+          <div><b>DRAKEFLIGHT</b><span id="region">ASHVALE REACH</span></div>
+        </div>
+        <div class="compass">
+          <span>W</span><span>NW</span><strong id="heading">N</strong><span>NE</span><span>E</span
+          ><i>◆</i>
+        </div>
+        <div class="run-stats">
+          <span id="weather-label">☀ GOLDEN HOUR</span><b id="score">0000 <small>RENOWN</small></b
+          ><button id="pause-button" aria-label="Pause">Ⅱ</button>
+        </div>
+      </div>
+      <section id="objective">
+        <div class="eyebrow">
+          <span id="chapter">MISSION 01 / 12</span><span id="threat">THREAT I</span>
+        </div>
+        <h2 id="objective-title"></h2>
+        <p id="objective-desc"></p>
+        <div class="objective-bottom">
+          <span id="objective-progress"></span><b id="objective-distance"></b>
+        </div>
+        <div class="thin-bar"><i id="objective-bar"></i></div>
+      </section>
+      <div id="crosshair"><i></i><span></span></div>
+      <div id="hit-marker">✕</div>
+      <div id="target-label"></div>
+      <div id="target-health" class="hidden"><i id="target-health-fill"></i></div>
+      <div id="waypoint"><span>◇</span><b></b></div>
+      <div id="toast" role="status"></div>
+      <div id="banner">
+        <span></span>
+        <h2></h2>
+        <p></p>
+      </div>
+      <div id="flight-readout">
+        <strong id="flight-state">GLIDE</strong
+        ><small id="landing-hint">Z / B: brake to land</small> <b id="speed">0</b
+        ><span>AIRSPEED</span>
+        <div></div>
+        <b id="altitude">0</b><span>ALTITUDE</span>
+        <small id="head-facing">HEAD FORWARD</small>
+      </div>
+      <div class="hud-bottom">
+        <div class="vitals" id="vital-panel">
+          <div class="rider-title">
+            <span>✦</span>
+            <div><b>ASH & AURELIAN</b><small id="level">BONDED · LEVEL 1</small></div>
+            <strong id="hp-text">100 / 100</strong>
+          </div>
+          <div
+            class="health-bar"
+            id="health-bar"
+            role="progressbar"
+            aria-label="Dragon vitality"
+            aria-valuemin="0"
+            aria-valuemax="140"
+            aria-valuenow="140"
+          >
+            <i id="health-ghost"></i><i id="health"></i>
+          </div>
+          <div class="energy-bar"><i id="energy"></i></div>
+          <div class="vital-labels">
+            <span id="vital-status">DRAGON VITALITY</span><span id="energy-text">EMBER 100%</span>
+          </div>
+          <span id="damage-number"></span>
+          <div id="build-icons"></div>
+        </div>
+        <div class="abilities">
+          <div class="ability" id="lance-ability">
+            <kbd>E / X</kbd><span>⚔</span><b>LANCE</b><i></i>
+          </div>
+          <div class="ability"><kbd>LMB / RT</kbd><span>♨</span><b>FLAME</b></div>
+          <div class="ability" id="fireball-ability">
+            <kbd>RMB / LT</kbd><span>✹</span><b>FIREBOLT</b><i></i>
+          </div>
+          <div class="ability" id="nova-ability">
+            <kbd>Q / LB</kbd><span>✧</span><b>NOVA</b><i></i>
+            <small id="nova-status">READY</small>
+          </div>
+          <div class="ability" id="dash-ability">
+            <kbd>SPACE / A</kbd><span>»</span><b>SURGE</b><i></i>
+          </div>
+        </div>
+        <div class="map-wrap">
+          <canvas id="minimap" width="200" height="200"></canvas><span>N</span>
+          <p id="map-label">ASHVALE REACH</p>
+        </div>
+      </div>
+      <div id="control-hint">
+        WASD / LS fly · Mouse / RS aim + orbit · R / R3 recenter · Z / B brake · E / X lance
+      </div>
+      <div id="tutorial"></div>
+      <div id="gamepad-status"></div>
+    </div>
+    <div id="modal" class="hidden" role="dialog" aria-modal="true">
+      <div class="modal-panel">
+        <button id="close-modal" class="close" aria-label="Close">×</button>
+        <div id="modal-content"></div>
+      </div>
+    </div>
+  </body>
+</html>

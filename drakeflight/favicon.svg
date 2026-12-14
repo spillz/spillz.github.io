@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   viewBox="0 0 64 64"
+   version="1.1"
+   id="svg6"
+   sodipodi:docname="favicon.svg"
+   inkscape:version="1.4 (86a8ad7, 2024-10-11)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview6"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="12.609375"
+     inkscape:cx="32.039653"
+     inkscape:cy="32"
+     inkscape:window-width="1920"
+     inkscape:window-height="1009"
+     inkscape:window-x="1912"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg6" />
+  <title
+     id="title1">Drakeflight red dragon</title>
+  <defs
+     id="defs2">
+    <linearGradient
+       id="scale"
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="1">
+      <stop
+         stop-color="#ff5549"
+         id="stop1" />
+      <stop
+         offset="1"
+         stop-color="#ae182e"
+         id="stop2" />
+    </linearGradient>
+  </defs>
+  <rect
+     width="64"
+     height="64"
+     rx="14"
+     fill="#211319"
+     id="rect2" />
+  <path
+     d="M 10,54 C 9,40 12,31 23,23 L 26.613383,19.944238 32,19 38.938042,19.988848 43,22 l 15,9 -4,12 -13,-2 -5,5 10,2 -5,8 H 21 l 5,-10 -7,1 z"
+     fill="url(#scale)"
+     id="path2"
+     sodipodi:nodetypes="cccccccccccccccc" />
+  <path
+     d="m14 28 10 1-11 10 7 1-10 14c-1-10 0-19 4-26Z"
+     fill="#7f132a"
+     id="path3" />
+  <path
+     d="m36 27 10 3-8 3Z"
+     fill="#fff0b0"
+     id="path4" />
+  <path
+     d="M 6.7980178,8.0458493 29.169765,19.531599 22.28005,23.641884 Z"
+     fill="#fff0b0"
+     id="path4-0"
+     sodipodi:nodetypes="cccc" />
+  <path
+     d="M 20.750929,2.9281289 38.60223,19.965304 29.254027,19.872367 Z"
+     fill="#fff0b0"
+     id="path4-0-9"
+     sodipodi:nodetypes="cccc" />
+  <path
+     d="m43 39 10 1-6 4Z"
+     fill="#ffe5c1"
+     id="path5" />
+  <path
+     d="m54 32-3 2"
+     stroke="#461323"
+     stroke-width="3"
+     stroke-linecap="round"
+     id="path6" />
+</svg>
