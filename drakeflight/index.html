@@ -7,9 +7,9 @@
     <link rel="icon" type="image/svg+xml" sizes="any" href="/drakeflight/favicon.svg" />
     <meta name="description" content="Ride the last ember. A procedural dragon-flight roguelike." />
     <title>Drakeflight · Tales of Flame</title>
-    <script type="module" crossorigin src="/drakeflight/assets/index-FSMxm5LR.js"></script>
-    <link rel="modulepreload" crossorigin href="/drakeflight/assets/three-CPc300KE.js">
-    <link rel="stylesheet" crossorigin href="/drakeflight/assets/index-DJdOwkT-.css">
+    <script type="module" crossorigin src="/drakeflight/assets/index-D7UciJaP.js"></script>
+    <link rel="modulepreload" crossorigin href="/drakeflight/assets/three-wmhHGvuv.js">
+    <link rel="stylesheet" crossorigin href="/drakeflight/assets/index-BQBhYEAD.css">
   </head>
   <body>
     <canvas id="world" aria-label="Three dimensional dragon flight game"></canvas>
@@ -186,6 +186,27 @@
         <div id="modal-content"></div>
       </div>
     </div>
+    <section
+      id="world-rebuild"
+      class="hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="world-rebuild-title"
+      tabindex="-1"
+    >
+      <div class="world-rebuild-panel">
+        <div class="eyebrow">FRESH SCENERY</div>
+        <h2 id="world-rebuild-title">Rebuilding the realm</h2>
+        <p id="world-rebuild-status" role="status" aria-live="polite">Preparing the realm · 0%</p>
+        <progress
+          id="world-rebuild-progress"
+          max="100"
+          value="0"
+          aria-label="World regeneration progress"
+        ></progress>
+        <p>Your flight is paused while the new scenery takes shape.</p>
+      </div>
+    </section>
     <aside id="performance-overlay" class="hidden" aria-label="Performance diagnostics">
       <strong>PERFORMANCE · F10 TO HIDE</strong>
       <pre id="performance-values"></pre>
