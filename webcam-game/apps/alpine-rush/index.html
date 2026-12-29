@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"><meta name="theme-color" content="#183e50"><title>Alpine Rush</title>  <script type="module" crossorigin src="./assets/index-Dio3JqBP.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BtKB7oG2.css">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"><meta name="theme-color" content="#183e50"><title>Alpine Rush</title>  <script type="module" crossorigin src="./assets/index-tiB4v32X.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BG_Dt3tn.css">
 </head>
 <body>
   <canvas id="mountain" aria-label="Downhill ski course"></canvas>
@@ -25,6 +25,59 @@
   <div id="driveFeedback" aria-label="Steering and braking"><span id="steerLabel">STRAIGHT</span><div class="steer-meter"><i id="steerDot"></i></div><span id="brakeLabel">BRAKE</span><div class="brake-meter"><i id="brakeFill"></i></div></div>
   <div id="displayStatus" role="status" hidden></div>
 
-  <dialog id="help"><button id="closeHelp" class="close" aria-label="Close help">Close</button><h1>How to play</h1><p>Choose a line through the gates. Turns persist after you release steering; countersteer to straighten, or increase Course assistance in Run settings.</p><p><b>Touch:</b> drag horizontally anywhere on the left half to steer. Hold the right half to brake. Use both thumbs together. Advanced mode adds Tuck and Jump.</p><p><b>Phone tilt:</b> enable it in Input &amp; calibration and hold your phone still for one second. Tilt left / right to steer; bring the top edge toward your face to brake. Recenter after changing your grip. Portrait and landscape are supported. Advanced tuck / jump use the touch buttons. Sensor access requires HTTPS on your phone.</p><p><b>Lean</b> to steer. Pass between the flags.</p><p><b>Basic braking:</b> raise either hand above its shoulder and keep it visible. Lower it to release. After starting with both hands overhead, lower them first, then raise one hand to brake.</p><p><b>Advanced:</b> raise one hand above its shoulder to brake (or rise from your calibrated posture). Crouch to tuck; raise both hands at a ledge to jump.</p><p><b>Both hands fully above your head, 1 second:</b> start / resume / next player or course.<br><b>Left hand up, 1.4 seconds at the finish:</b> retry.<br><b>Cross wrists, 1.4 seconds:</b> restart.<br><b>Palms together, 1.4 seconds:</b> pause and recalibrate.</p><p>At the finish, a fresh hold works even if your lowered hands are out of frame.</p><p><b>A / D</b> steer &middot; <b>W / S</b> tuck / brake &middot; <b>Space</b> jump<br><b>Enter</b> start &middot; <b>P</b> pause &middot; <b>R</b> restart &middot; <b>C</b> recenter &middot; <b>V</b> view</p><p><b>Avalanches (courses 7, 9 and 10):</b> a six-second warning names the affected side. Steer to the opposite half before the snow arrives. Contact causes a fall and +2 seconds.</p><p class="privacy">Camera video stays on this device. No microphone.</p></dialog>
+  <dialog id="help" aria-labelledby="helpTitle">
+    <button id="closeHelp" class="close" aria-label="Close help">Close</button>
+    <h1 id="helpTitle">How to play</h1>
+    <p class="help-intro">Alpine Rush is a downhill skiing time trial. Pass between each pair of flags, dodge trees and rocks, and race to the finish. Find your rhythm across ten mountain courses, from gentle slopes to icy descents.</p>
+    <p class="help-score">Your time includes penalties: <strong>+4 seconds for each missed gate</strong> and <strong>+2 seconds for a fall</strong>. A clean run can beat a faster, messier one.</p>
+
+    <h2>Your first run</h2>
+    <ol class="help-steps">
+      <li><strong>Start easy.</strong> Choose course 1 and Basic mode in Run settings.</li>
+      <li><strong>Set up your camera.</strong> Select Enable camera. Sit or stand where your head, shoulders and raised hands fit in view. Lower your hands and hold still while the game gets ready.</li>
+      <li><strong>Get moving.</strong> Select Start, or hold both hands fully above your head for one second. Lower your hands during the countdown.</li>
+      <li><strong>Lean to turn. Raise one hand to brake.</strong> Lean left or right to steer. Hold either hand above its shoulder to slow down; lower it to release the brake.</li>
+    </ol>
+    <p>Look ahead to the next pair of flags and brake before a tight turn. Steer back the other way to straighten up. Basic mode handles jumps for you.</p>
+
+    <details><summary>Keyboard controls</summary>
+      <dl class="help-controls">
+        <div><dt>A / D or &#8592; / &#8594;</dt><dd>Steer left / right</dd></div>
+        <div><dt>S or &#8595;</dt><dd>Hold to brake</dd></div>
+        <div><dt>Enter</dt><dd>Start, continue or next run</dd></div>
+        <div><dt>P or Escape</dt><dd>Pause / continue</dd></div>
+        <div><dt>R</dt><dd>Restart this run</dd></div>
+        <div><dt>V</dt><dd>Switch between chase and first-person view</dd></div>
+        <div><dt>C</dt><dd>Recenter camera or phone tilt controls</dd></div>
+      </dl>
+    </details>
+    <details><summary>Playing on a phone</summary>
+      <p><strong>Touch:</strong> drag left or right on the left half of the screen to steer. Hold the right half to brake. You can do both together.</p>
+      <p><strong>Tilt:</strong> select Enable phone tilt in Input &amp; calibration. Hold the phone still in a comfortable position until it is ready. Tilt left or right to steer; bring the top edge toward your face to brake. Use Recenter tilt if you change your grip.</p>
+    </details>
+    <details><summary>Advanced skiing</summary>
+      <p>Choose Advanced in Run settings when you want control over speed and jumps. With the camera, crouch to tuck and gain speed. Raise both hands when a jump prompt appears to push off the snow lip. Raise one hand to brake as usual.</p>
+      <p>On a keyboard, hold <strong>W or &#8593;</strong> to tuck and press <strong>Space</strong> to jump. On a phone, use the <strong>Tuck</strong> and <strong>Jump</strong> buttons.</p>
+    </details>
+    <details><summary>Reading the mountain</summary>
+      <p>The painted line suggests a route; aim between the flags and choose your own way around obstacles. Hard turns shed speed. Ice is slippery, so start turning earlier; deep powder slows you down.</p>
+      <p>On later courses, watch for avalanche warnings. Follow the arrow to the clear side before the snow arrives.</p>
+      <p>For more help staying on course, increase Course assistance in Run settings. Lower it as you get comfortable steering.</p>
+    </details>
+    <details><summary>Hands-free camera shortcuts</summary>
+      <p>Hold a gesture until the progress bar fills, then lower your hands.</p>
+      <ul>
+        <li><strong>Both hands above your head:</strong> start, continue or move to the next run.</li>
+        <li><strong>Left hand raised at the finish:</strong> try the same run again.</li>
+        <li><strong>Palms together:</strong> pause and recenter your position.</li>
+        <li><strong>Wrists crossed:</strong> restart the run.</li>
+      </ul>
+    </details>
+    <details><summary>Playing with friends</summary>
+      <p>Enter up to six names in Players. Everyone takes a turn on the same course before the group moves to the next mountain. Compare your finishing times, or choose Retry for another attempt. Your best times are saved on this device.</p>
+      <p>You can choose each skier?s colors in Players and adjust their look and movement in Edit body &amp; motion.</p>
+    </details>
+    <p class="privacy">Camera video stays on your device. No microphone is used.</p>
+  </dialog>
   <dialog id="rigEditor" aria-label="Skier workshop"></dialog>
 </body></html>
