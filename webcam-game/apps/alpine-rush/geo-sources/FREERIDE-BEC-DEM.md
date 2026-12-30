@@ -1,5 +1,7 @@
 # Bec des Rosses, Verbier: real freeride terrain
 
+**Current game:** see [unified Bec terrain and tested choices](BEC-ASPECTS-DEM.md). This original northern source-grid description is retained as a provenance reference for the exact overlapping source samples; the playable map now covers all aspects of the mountain.
+
 **Fictional open freeride game area. Not a surveyed competition route, navigation aid or safety assessment.** The game is geographically inspired by the North Face and uses actual terrain elevations without constructing a prescribed ski line. Start/finish markers, snow, and any game hazards are fictional.
 
 ## Source and attribution
