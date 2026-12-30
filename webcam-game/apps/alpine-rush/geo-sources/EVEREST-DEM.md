@@ -57,11 +57,18 @@ no course ribbon is carved, and no interpolated individual boulders or surveyed
 micro-cliffs are claimed from the 30 m source resolution. Exposed rock has the
 same geographic material/contact rules as the gated Everest maps.
 
-Six small procedural snow lips supplement measured upper shelves shared by
+Twenty-four procedural snow lips supplement measured upper shelves shared by
 all Everest modes. These snow accumulations are at most 1.65 m thick, with
 bounded 7–12 m half-width and 23 m longitudinal footprint, and are not surveyed
 cornices. The raw DEM and macro relief remain unchanged; both collision and
 locally refined rendered mesh sample the same height augmentation.
+The deterministic native-terrain scan sampled 132,717 positions, found 82
+morphology-qualified shelves, retained 27 independent clusters at >=85 m
+spacing, and accepted 18 that support real takeoff and landing in both
+controls, in addition to the six original reference shelves. Run
+node scripts/prepare-everest-snow-lips.mjs --candidates from this app
+to reproduce candidate coordinates, then node --test tests/everest-snow-lips.test.js
+to validate the accepted sites.
 
 The fixed fictional open map has a 5.3 km by 4.6 km playable geographic extent
 around the north and west faces. Choose Summit (the actual summit coordinate),
