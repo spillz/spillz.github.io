@@ -53,11 +53,17 @@ rather than making glaciers and woodland below the playable area skiable.
 
 **Monte San Valentin**: origin 46.595° S, 73.345833° W. The [American Alpine
 Journal's account of the 2020 south-face ski descent](https://publications.americanalpineclub.org/articles/13201215766)
-documents a substantially larger descent including a rappel. The game
-deliberately launches below the continuous severe exposed face band, on
-the native upper southwest terrace and lower south-facing snow terrace.
-It follows continuous glacier terrain to broad glacier basins, without
-simulating the historical line, summiting, rappelling or modifying a cliff.
+documents a substantially larger descent including a rappel. The revised timed game starts on the native east summit shoulder at 4015.75 m,
+just 3.5 m below the highest sampled 4019.25 m grid peak, and follows three broad
+controls to the upper snow terrace at 3637 m (637 m via controls, 379 m drop). Both
+actual steering/braking pilots complete in about 37 s with no sampled uphill/near-flat
+terrain. The literal highest cell and an extended southward line fail game collision
+on genuine exposed rock; the course deliberately stops before the severe cliff band.
+The earlier lower southwest terrace (3336.75 m) to glacier basin (2831.75 m), and its
+alternate lower launch and finish, remain separate freeride choices with upper/lower
+cross-pairs disabled. The 2020 expedition described roughly 1300 m of skiing and a 60 m
+rappel, not a continuous ski route that this game claims to reproduce. No cliff is
+modified or rappel simulated.
 
 The snow/ice/rock classification is a game interpretation of terrain slope
 and curvature, not a satellite-derived current snow map. The small shared
