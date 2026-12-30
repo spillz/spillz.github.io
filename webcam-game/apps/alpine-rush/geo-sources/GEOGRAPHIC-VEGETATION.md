@@ -48,3 +48,9 @@ trunk collision, deterministic bounded placement and full production
 Basic/Advanced Mount Dimond runs with and without the forest. The same
 ordinary player inputs finish both versions with identical timing and
 flight metrics, so source woodland does not block the validated line.
+
+## Woodland density and rendering
+
+Where geographic source woodland polygons are available, deterministic tree placement now retains the original sparse trees and fills measured stands with additional rooted trees, up to 4,500 per course. The density is bounded by source extent, holes/clearings, elevation, grade, spacing and start/finish/control clearance, not a target that forces trees onto open terrain. Mapped downhill races keep the prepared piste clear, including nearby switchback segments. Individual stem positions remain a game interpretation of mapped woodland or raster-derived canopy, not an inventory of actual tree stems. Courses with no source woodland are not artificially forested; the existing La Grave ecological approximation and lower Dimond land-cover placement retain their separate documented rules.
+
+Forest detail in the Display menu changes rendering only. Nearby trees have their original collision-aligned trunk and canopy geometry. More distant stands use simplified instanced geometry with limited nearby shadows; Low shortens the distances while High extends them. All options retain the same physical trees and collision, and physical density changes use a separate score layout identity while reusing unchanged terrain/material assets.
