@@ -42,7 +42,9 @@ any single historical Derby year's timing gates.
   The width and deck ramps are gameplay reconstructions, not surveyed
   engineering measurements. Other woodland vegetation is generated within
   mapped forest areas, not exact individually surveyed trees. Gate locations
-  are fictional race guidance, not actual Derby gate records.
+  are fictional race guidance, not actual Derby gate records. Lower Schifer–Küblis gates fit
+  native forest-road post footprints (3.8–5.8 m), independent of the upper alpine gates;
+  one unsupported switchback station is omitted, and bridge spans remain clear.
 
 ## Reproduce
 
@@ -58,6 +60,8 @@ bridge regression tests from the repository root:
     node --test apps/alpine-rush/tests/mapped-race-parsenn.test.js
 
 The full production SkiGame Basic and Advanced controller-input regression
-takes a conservative ~21-minute game-time route through all 119 gates with
+takes a conservative ~21-minute game-time route through all 118 gates with
 actual collision/terrain, rather than teleporting the simulation or skipping
 the lower forest section.
+
+
