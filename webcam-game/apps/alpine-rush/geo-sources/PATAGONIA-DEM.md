@@ -42,9 +42,13 @@ before blending into the surrounding 150 m grid.
 (Pico Argentino) is east of the highest International peak. Actual ski tours
 are documented by [Top Mountain Guides](https://topmountainguides.com/tronador-ski/)
 and the [Bariloche tourism authority](https://barilocheturismo.gob.ar/en/otto-meiling-hut).
-The game descends from the snowy southeast shoulder, below the Argentine
-summit, into upper glacier basins; it does not reproduce guide tracks, the
-lower forest approach or the north-face route. Play finishes above 2100 m,
+The timed game route descends from the snowy southeast shoulder, below the Argentine
+summit, southward into a continuous glacier runout (2.82 km, 843 m drop). It replaces
+the previous eastward glacial-bench traverse, which involved a long near-flat section.
+Input-only pilots in both modes follow the raw terrain with zero uphill and near-flat
+segments at 30 m sampling; the new south-glacier destination is also selectable in
+freeride, retaining the earlier upper and southern basin choices. It does not reproduce
+guide tracks, the lower forest approach or the north-face route. Play finishes above 2100 m,
 rather than making glaciers and woodland below the playable area skiable.
 
 **Monte San Valentin**: origin 46.595° S, 73.345833° W. The [American Alpine
