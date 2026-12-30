@@ -33,3 +33,16 @@ python apps/alpine-rush/scripts/prepare-freeride-bec-dem.py --cache <local DEM c
 ```
 
 The script downloads only the pinned files if absent, validates their exact SHA-256, dimensions, data type and pixel size/georeferencing, and writes `src/freeride-bec-dem-data.js`. The generated asset is about 2.10 MB before bundler compression; source TIFFs are not distributed and no live geodata service is required to play. Include the source credit in the published application and any exported terrain image.
+
+## Expanded north-face launches
+
+The original three starts and nine start/finish combinations retain their identities, terrain and scores. A wide native 2 m ridge-footprint survey identified 30 spaced snowy launch candidates; four additional geographically distinct starts passed real game control tests from countdown through finish in both Basic and Advanced. Coordinates here are local world metres from the sampled summit, east positive x and north positive d. Snow cover is our shared inferred material field, not observed winter conditions.
+
+| Launch | x, d (m) | Native elevation | Valid finish zones | Actual pilot time |
+|---|---:|---:|---|---:|
+| Far west crest | -540, 240 | 3011.25 m | West basin | 71 s |
+| West rib | -220, 90 | 3083.25 m | Central basin | 65 s |
+| Upper east shoulder | 80, 10 | 3168.25 m | Central basin | 88 s |
+| Far east ridge | 420, 100 | 2992.75 m | West basin, Central basin, East apron | 75-129 s |
+
+Fifteen total offered combinations (30 input-only mode trials). The six unsupported new cross-face choices are not offered, rather than pretending every direct line is skiable. Each new start/destination ID creates a separate best-time key; unchanged records remain comparable. No new surveyed route or exact competition start is claimed. The FWT competition uses north-face starts, including alternatives; other faces would be separate terrain regions, not an extension of this downhill boundary.
