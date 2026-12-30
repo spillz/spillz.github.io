@@ -84,6 +84,22 @@ Tronador old timed regression 282 s, 9 m ascent and ~481 m near-flat (720 m benc
 
 Actual conservative timed pilots: Silverton ~1.78 km traveled/758 m descent, 0.49 m ascent, 30 m near-flat (~5 s), 185 s. Lone Peak ~2.52 km/847 m, 0.14 m ascent, 60 m near-flat, longest shallow 30 m (~6 s), 275 s; alternate A-Z launches clear real native drops with up to 7.3 m airborne clearance. Jackson ~1.27 km/500 m net, 12.65 m ascent (brief local rollovers), no near-flat and longest shallow 30 m (~7 s), 115 s with actual cliff flights. Robson ~1.79 km/776 m sampled descent, Andromeda ~2.01 km/1215 m sampled descent, both zero ascent/near-flat. Sunshine ~815 m/422 m sampled descent, 52 s, zero ascent/flat at 10 m samples; Wild West 29–35 s. All 76 timed and permitted open start/finish/control-mode test trials complete without a physics bypass. Rocky source resolutions are explicit: coarse Canadian DEM cannot resolve every real narrow cliff or crevasse. Silverton source forest extent is mapped, but sparse current physical trees do not yet visually reproduce full dense forest canopy.
 
+### Pacific Northwest, British Columbia, Montana and Utah
+
+| IDs | Geographic route and choices | Source notes |
+|---|---|---|
+| 56-57 | Rogers Pass, Youngs Peak to Asulkan Valley; high summit snow line, separate Forever Young shoulder, lower glacier apron and valley finishes. The course stops before the long valley exit. | [Rogers Pass](ROGERS-PASS-DEM.md): Parks Canada published merged 10 m DTM, not direct lidar at the summit. |
+| 58-59 | Mount Stimson southwest face high snowy shoulder toward native gully and lower basin; the bare summit rock is not an offered launch. | [Stimson and Rainier](STIMSON-RAINIER-DEM.md): native USGS 1 m lidar resampled 5 m, NLCD woodland. |
+| 60-61 | Mount Rainier upper Emmons Glacier, below the actual summit cliff, to lower glacial basins. Starts and finishes are distinct elevations along Emmons, not alternate mountain aspects. | [Stimson and Rainier](STIMSON-RAINIER-DEM.md): historic lidar-derived USGS 1/9 arc-second source resampled 5 m. |
+| 62-63 | Mount Bachelor northwest timed descent and four different open aspects of the volcanic cone. | [Cascades](CASCADES-DEM.md): USGS 3DEP 5 m gameplay raster, source-linked runs and woodland. |
+| 64-65 | Snowbird / Alta, upper Baldy and Cirque terrain, Snowbird and Alta bases as physical endpoints; only verified connections offered. | [Utah](UTAH-DEM.md): USGS 3DEP and source-mapped woodland. |
+| 66-67 | Whistler Peak to Valley full historical 2025 named route (Saddle, Old Man, Franz's); separate freeride high bowls. 2026 race had a shorter finish. | [Whistler](WHISTLER-DEM.md): NRCan MRDEM 30 m; no upper mountain HRDEM coverage verified. |
+| 68-69 | Snowbasin Grizzly and Wildflower Olympic downhill terrain. Current linked source pistes, approximate authored gates, not surveyed 2002 layout. | [Utah](UTAH-DEM.md): native USGS 2020 lidar sampled 2 m, OSM piste and woodland. |
+| 70-71 | Kicking Horse actual Ozone crest, cliff bands and lower apron; separate open ridge alternatives. | [Kicking Horse](KICKING-HORSE-DEM.md): NRCan 1 m HRDEM sampled 2 m. |
+| 72-73 | Mount Baker Ski Area mapped Natural Halfpipe and Nosedive runout; distinct freeride alternatives. Not an official banked-slalom gate layout. | [Cascades](CASCADES-DEM.md): USGS 3DEP 4 m game raster. |
+| 74-75 | Mount Hood near-summit south crest to Timberline Lodge via actual glacial/resort slopes; alternative Palmer launch. | [Cascades](CASCADES-DEM.md): USGS 3DEP 5 m game raster. |
+
+Actual input-only both-mode pilots are documented in the linked regional files; the navigation control circles do not alter the underlying elevation. These are playable geographic recreations, not outdoor ski route guidance.
 ## Route-quality priorities
 
 - **Already corrected:** timed Tronador's long flat terrace; San Valentín's overly gentle lower start. Both retain earlier terrain as optional free lines and keep old records separate.
