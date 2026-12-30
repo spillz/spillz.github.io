@@ -57,6 +57,12 @@ no course ribbon is carved, and no interpolated individual boulders or surveyed
 micro-cliffs are claimed from the 30 m source resolution. Exposed rock has the
 same geographic material/contact rules as the gated Everest maps.
 
+Six small procedural snow lips supplement measured upper shelves shared by
+all Everest modes. These snow accumulations are at most 1.65 m thick, with
+bounded 7–12 m half-width and 23 m longitudinal footprint, and are not surveyed
+cornices. The raw DEM and macro relief remain unchanged; both collision and
+locally refined rendered mesh sample the same height augmentation.
+
 The fixed fictional open map has a 5.3 km by 4.6 km playable geographic extent
 around the north and west faces. Choose Summit (the actual summit coordinate),
 North crest or West crest and one of West Shoulder (~7,260 m), Norton glacier
