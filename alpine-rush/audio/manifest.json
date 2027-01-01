@@ -1,0 +1,161 @@
+{
+  "sourceDirectory": "assets/",
+  "clips": [
+    {
+      "name": "ski",
+      "source": "567839__lydmakeren__alpine_ski_pov-stereo-out.wav",
+      "start": 50,
+      "duration": 8.4,
+      "loop": 0.4,
+      "gain": 0.8,
+      "channels": 2,
+      "seconds": 8,
+      "files": {
+        "ogg": {
+          "file": "ski.ogg",
+          "bytes": 48827
+        },
+        "mp3": {
+          "file": "ski.mp3",
+          "bytes": 96813
+        }
+      }
+    },
+    {
+      "name": "ice",
+      "source": "593623__rehanjo__skates-on-ice.wav",
+      "loop": true,
+      "channels": 2,
+      "minWindowRmsRatio": 0.85,
+      "maxWindowRmsRatio": 1.15,
+      "maxBandVariationDb": 3,
+      "texture": {
+        "method": "spectral-hold",
+        "start": 3.58,
+        "duration": 0.32,
+        "frames": 262144,
+        "seconds": 5.461333333333333,
+        "rms": 0.07
+      },
+      "seconds": 5.461333333333333,
+      "files": {
+        "ogg": {
+          "file": "ice.ogg",
+          "bytes": 34593
+        },
+        "mp3": {
+          "file": "ice.mp3",
+          "bytes": 66285
+        }
+      }
+    },
+    {
+      "name": "collision-1",
+      "source": "232358__richerlandtv__heavy-impacts.mp3",
+      "start": 0.39,
+      "duration": 0.44,
+      "gain": 0.9,
+      "seconds": 0.44,
+      "files": {
+        "ogg": {
+          "file": "collision-1.ogg",
+          "bytes": 2709
+        },
+        "mp3": {
+          "file": "collision-1.mp3",
+          "bytes": 4077
+        }
+      }
+    },
+    {
+      "name": "collision-2",
+      "source": "232358__richerlandtv__heavy-impacts.mp3",
+      "start": 1.18,
+      "duration": 0.44,
+      "gain": 0.65,
+      "seconds": 0.44,
+      "files": {
+        "ogg": {
+          "file": "collision-2.ogg",
+          "bytes": 2898
+        },
+        "mp3": {
+          "file": "collision-2.mp3",
+          "bytes": 4077
+        }
+      }
+    },
+    {
+      "name": "collision-3",
+      "source": "232358__richerlandtv__heavy-impacts.mp3",
+      "start": 2.02,
+      "duration": 0.6,
+      "gain": 0.75,
+      "seconds": 0.6,
+      "files": {
+        "ogg": {
+          "file": "collision-3.ogg",
+          "bytes": 3766
+        },
+        "mp3": {
+          "file": "collision-3.mp3",
+          "bytes": 5229
+        }
+      }
+    },
+    {
+      "name": "gate-pass",
+      "source": "668791__jolup123__success.mp3",
+      "start": 0,
+      "duration": 1.35,
+      "gain": 0.6,
+      "seconds": 1.35,
+      "files": {
+        "ogg": {
+          "file": "gate-pass.ogg",
+          "bytes": 7705
+        },
+        "mp3": {
+          "file": "gate-pass.mp3",
+          "bytes": 11373
+        }
+      }
+    },
+    {
+      "name": "gate-miss",
+      "source": "483598__raclure__wrong.mp3",
+      "start": 0,
+      "duration": 0.22,
+      "gain": 0.5,
+      "seconds": 0.22,
+      "files": {
+        "ogg": {
+          "file": "gate-miss.ogg",
+          "bytes": 1412
+        },
+        "mp3": {
+          "file": "gate-miss.mp3",
+          "bytes": 2349
+        }
+      }
+    },
+    {
+      "name": "finish",
+      "source": "456965__funwithsound__short-success-sound-glockenspiel-treasure-video-game.mp3",
+      "start": 0,
+      "duration": 2.1,
+      "gain": 2,
+      "seconds": 2.1,
+      "files": {
+        "ogg": {
+          "file": "finish.ogg",
+          "bytes": 16487
+        },
+        "mp3": {
+          "file": "finish.mp3",
+          "bytes": 17325
+        }
+      }
+    }
+  ]
+}
