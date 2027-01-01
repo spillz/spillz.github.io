@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"><meta name="theme-color" content="#183e50"><title>Alpine Rush</title>  <script type="module" crossorigin src="./assets/index-D_FOmhTT.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DRZPwNi2.css">
+</head>
+<body>
+  <canvas id="mountain" aria-label="Downhill ski course"></canvas>
+  <header><span class="brand">ALPINE RUSH</span><div class="header-right"><button id="viewToggle" aria-label="Toggle first-person view (V)" aria-pressed="false">Chase view</button><button id="pause" aria-label="Pause race">Pause</button><button id="previewToggle" hidden>Hide camera</button><button id="fullscreen" aria-pressed="false">Fullscreen</button></div></header>
+  <section class="race-hud" aria-label="Race statistics"><div class="race-metrics"><div><small>TIME</small><strong id="timer">0:00.00</strong><span id="timerPenalty" class="timer-penalty" hidden aria-label="Accumulated time penalty"></span></div><div><small>KM/H</small><strong id="speed">0</strong></div><div><small>GRADE</small><strong id="grade" title="Signed slope in direction of travel; positive downhill">0%</strong></div></div><div id="raceProfile" class="race-profile" hidden><canvas id="elevationProfile" width="600" height="112" role="img" aria-label="Course altitude and progress"></canvas></div><div id="raceTarget" class="race-target" hidden><small id="gateLabel">TARGET</small><strong id="gates">-</strong></div></section>
+  <div id="courseLabel" class="course-label" aria-label="Current course"><span id="courseNumber">01</span><strong id="courseTitle">First tracks</strong></div>
+  <div id="notice" role="status"></div><div id="avalancheWarning" role="img" hidden></div><div id="countdown" aria-live="polite"></div><button id="skipDropoff" hidden>Skip drop-off</button>
+  <section id="menu" class="menu-panel" aria-labelledby="menuTitle">
+    <div class="menu-top"><div class="menu-heading">
+      <button id="previewBack" class="preview-back" type="button" hidden>Back</button><h1 id="menuTitle">Select run</h1>
+      <div class="menu-tools"><button id="openPlayerSetup" aria-label="Player setup">Players</button><button id="openSettings">Settings</button><button id="helpButton">Help</button><button id="openCredits">Credits</button></div>
+    </div><div id="onlineMenuStatus" class="online-menu-status" hidden><button id="openFriends" type="button">Friends · Disconnected</button><span id="friendsServiceStatus" role="status" aria-live="polite">Checking online…</span><small id="friendsCapacityStatus" hidden></small></div></div>
+    <section id="previewHome" class="preview-home" hidden aria-label="Home">
+      <p class="preview-label">Menu preview</p><h2 id="previewWelcome">Welcome, skier</h2><p class="preview-lead">Choose how you want to ski.</p>
+      <div class="preview-home-actions">
+        <button id="previewSolo" type="button" class="preview-choice"><strong>Solo</strong><span>Find your line and race your best</span></button>
+        <button id="previewPass" type="button" class="preview-choice"><strong>Pass &amp; play</strong><span>Take turns on this device</span></button>
+        <button id="previewParty" type="button" class="preview-choice"><strong>Party online</strong><span id="previewOnlineNote">Online service unavailable in this preview.</span></button>
+      </div>
+      <div id="previewHomeFriends"><button id="previewOfflineFriends" type="button" disabled>Friends · Online unavailable</button></div><div id="previewHomeTools" class="preview-home-tools"></div>
+    </section>
+    <section id="previewRoster" class="preview-roster" hidden aria-label="Pass and play players">
+      <p id="previewRosterCount"></p><div id="previewRosterHost"></div>
+      <div class="preview-roster-actions"><button id="previewAddPlayer" type="button">Add skier</button><button id="previewContinue" type="button" class="primary">Continue</button></div>
+    </section>
+    <div class="course-browser">
+      <div class="course-picker"><div class="mode-buttons course-tabs"><button id="classicTab" aria-pressed="true">Classic</button><button id="classicPlusTab" aria-pressed="false">Classic+</button><button id="downhillTab" aria-pressed="false">Downhill</button><button id="checkpointTab" aria-pressed="false">Checkpoint</button><button id="freerideTab" aria-pressed="false">Freeride</button><button id="customTab" aria-pressed="false">Custom</button></div><p id="courseCategoryHint" class="course-category-hint">New courses every day</p><div id="levels" class="levels" role="group" aria-label="Daily Classic courses"></div><div id="classicPlusLevels" class="levels classic-plus-levels" role="group" aria-label="Daily shared mountain range courses" hidden></div><div id="downhillLevels" class="experimental-levels" role="group" aria-label="Downhill courses" hidden></div><div id="checkpointLevels" class="experimental-levels" role="group" aria-label="Checkpoint courses" hidden></div><div id="freerideLevels" class="experimental-levels" role="group" aria-label="Freeride courses" hidden></div><div id="customLevels" class="experimental-levels custom-levels" role="group" aria-label="Saved custom courses" hidden></div><div id="customCourseActions" class="custom-course-actions" hidden><button id="customImport" type="button">Import course</button><input id="customImportFile" type="file" accept="application/json,.json" hidden><p id="customCourseStatus" class="setting-note" role="status" hidden></p></div><p id="courseSetSummary" class="setting-note"></p></div>
+      <div class="course-detail" aria-label="Selected course details" tabindex="0"><h2 id="courseName" tabindex="-1">First tracks</h2><p id="courseLocation" class="course-location" hidden></p><p id="courseDescription"></p><p id="courseQuickFacts" class="course-metadata"></p><div class="picker-best"><span id="pickerOwnBest">My best: —</span><button id="pickerLeaderboard" type="button" hidden>Leaderboard</button><button id="editCourseCopy" class="edit-course-copy" type="button">New course</button><small id="pickerRuleNote" hidden>Local time only — not eligible for shared best</small></div><fieldset id="freerideRunSelection" class="freeride-run-selection" hidden><legend>Choose your line</legend><div class="freeride-run-selectors" hidden><label for="freerideStart">Starting point<select id="freerideStart"></select></label><label for="freerideDestination">Finish zone<select id="freerideDestination"></select></label></div><div class="freeride-choice-row"><span>Launch</span><div id="freerideStartChoices" class="choice-chips" role="group" aria-label="Starting point"></div></div><div class="freeride-choice-row"><span>Finish</span><div id="freerideDestinationChoices" class="choice-chips" role="group" aria-label="Finish zone"></div></div><p id="freeridePairStats" class="setting-note" aria-live="polite"></p><p class="setting-note">Or select a marker on the map.</p></fieldset><details id="topoDetails" class="topo-details" hidden><summary id="topoTitle">Topographic course map</summary><p id="topoStats" class="topo-stats"></p><div class="topo-map-frame"><canvas id="topoMenuMap" aria-label="North-up topographic course map with route, gates, start and finish"></canvas><button id="topoExpand" class="topo-expand" type="button" aria-label="Expand topographic map" title="Expand topographic map"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M7.5 10.5h6M10.5 7.5v6"/></svg></button></div><p id="topoMapNote" class="setting-note">North up · source-elevation contours in metres · game terrain (not a navigation map).</p><div class="topo-key"><span><i class="topo-key-start"></i>Start</span><span id="topoGateKey"><i class="topo-key-gate"></i>Gate</span><span><i class="topo-key-finish"></i><span id="topoFinishKey">Finish</span></span><span id="topoRockKey" hidden title="Terrain-model exposed rock within the course material map"><i class="topo-key-rock"></i>Exposed rock</span><span data-shared-material hidden><i class="topo-key-ice"></i>Ice</span><span data-shared-material hidden><i class="topo-key-forest"></i>Woodland</span></div></details>
+    </div>
+    </div>
+    <div class="menu-launch">
+      <div class="load-status"><p id="courseLoading" class="setting-note" role="status" hidden></p><progress id="courseLoadProgress" aria-label="Loading course terrain" hidden></progress>
+    </div>
+      <div id="menuInputHost">
+        <section id="inputQuick" class="input-quick" aria-label="Input method">
+          <div class="quick-input-buttons"><button id="inputFallback" aria-pressed="true">Touch / keys</button><button id="motionToggle" aria-pressed="false">Enable tilt</button><button id="cameraToggle" aria-pressed="false">Enable camera</button></div>
+          <div class="quick-input-status"><p id="fallbackHint" class="setting-note">Keyboard or touch controls are ready.</p><p id="motionStatus" class="setting-note" role="status" hidden>Phone tilt: steer left / right, tip toward your face to brake.</p><p id="cameraPrompt" class="setting-note" role="status" hidden>Use your camera to ski.</p><button id="motionRecenter" hidden disabled>Recenter tilt</button><button id="recalibrate" hidden disabled>Recenter camera</button></div>
+        </section>
+      </div>
+      <div class="launch-actions"><button id="start" class="primary">Start</button><div class="launch-extras"><p id="brakeHelp" class="setting-note">Camera: lean to turn; raise either hand above its shoulder to brake.</p><p id="snowPrototypeNote" class="setting-note" hidden>Experimental snow physics · separate records</p><p id="startHint" class="gesture-prompt" role="status"></p><progress id="startGestureProgress" aria-label="Gesture hold" max="1" value="0"></progress></div></div>
+    </div>
+  </section>
+  <dialog id="runSettingsDialog" class="setup-dialog" aria-labelledby="settingsTitle">
+    <div class="setup-heading"><h1 id="settingsTitle">Settings</h1><button id="closeSettings" autofocus>Back</button></div>
+    <div class="setup-scroll"><details class="challenge-setup"><summary>Run settings</summary><p id="partyRuleNotice" class="setting-note" hidden></p><p class="setting-note">Skiing mode</p><div class="mode-buttons"><button data-mode="basic">Basic</button><button data-mode="advanced">Advanced</button></div><label>Flag spread <select id="flagSpread"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select></label><label>Obstacles <select id="pathObstacles"><option value="low" selected>Low (default)</option><option value="medium">Medium</option><option value="high">High</option></select></label><label>Hard crashes <select id="crashRecovery"><option value="terminal" selected>End run (default)</option><option value="forgiving">Forgiving recovery (+2s)</option></select></label><p class="setting-note">A hard crash or leaving the piste ends the run by default. Forgiving recovery is local-only for shared best times. Avalanches always end the run.</p><label for="assistance">Course assistance <output id="assistanceValue">35%</output></label><input id="assistance" type="range" min="0" max="1" step="0.05" value="0.35"><p id="assistanceHelp" class="setting-note">Off keeps your heading. More assistance gently turns you back along the course when you release steering. Countersteer to straighten sooner.</p><fieldset id="seedSettings" class="seed-settings"><legend>Course seed</legend><label for="courseSeed">Custom seed</label><input id="courseSeed" type="text" maxlength="64" autocomplete="off" spellcheck="false" aria-describedby="courseSeedStatus"><div class="button-row"><button id="applyCourseSeed">Apply seed</button><button id="newCourseSeed">New seed</button><button id="dailyCourses">Use daily</button></div><p id="courseSeedStatus" class="setting-note" role="status"></p></fieldset></details>
+  <div id="menuDisplayHost"><details id="displaySetup"><summary>Display</summary><label>Graphics quality <select id="graphicsQuality"><option value="auto">Auto (mobile balanced)</option><option value="performance">Performance</option><option value="high">High</option></select></label><p class="setting-note">Performance lowers render resolution and shadow detail. Physics and terrain are unchanged.</p><label>Forest detail <select id="forestDetail"><option value="auto">Auto</option><option value="performance">Low</option><option value="full">High</option></select></label><p class="setting-note">Controls distant tree detail and shadows. Nearby trees and collisions are unchanged.</p><label class="fps-setting"><input type="checkbox" id="showFPS"> Show FPS</label><p class="setting-note">Displays frame rate, average frame time and the slowest frame in the last second.</p><label class="fps-setting"><input type="checkbox" id="showBestGhost" checked> Show personal best ghost</label><p class="setting-note">Ski against your recorded best on matching course and run settings. The ghost cannot collide with you.</p><label class="fps-setting"><input type="checkbox" id="showTopo"> Show course minimap</label><p class="setting-note">Shows your position and next gate or selected finish on the course map.</p></details></div><div id="menuViewHost"><details id="viewSetup" class="view-setup"><summary>Chase camera</summary><p class="setting-note">Adjust the third-person view. Changes are saved for your next run.</p><label for="chasedistance">Distance <output id="chasedistanceValue">5.8 m</output></label><input id="chasedistance" type="range" min="3" max="14" step="0.1" value="5.8"><label for="chaseheight">Height <output id="chaseheightValue">3.8 m</output></label><input id="chaseheight" type="range" min="2" max="8" step="0.1" value="3.8"><button id="resetChase">Reset camera view</button></details></div><div id="settingsInputHost"><details id="inputSetup" class="input-setup"><summary>Input &amp; calibration</summary><div class="camera-card"><div class="button-row"><button id="cameraSetupToggle" aria-pressed="false">Enable camera</button></div><details open><summary>Camera setup</summary><p id="cameraStatus"></p><span id="trackingBadge">OFF</span><label class="sensitivity">Steering <input id="sensitivity" type="range" min="0.5" max="2" step="0.1" value="1" aria-label="Steering sensitivity"><output id="sensitivityValue">1.0</output></label></details></div></details></div><details><summary>Sound</summary><div class="sound-controls"><button id="soundToggle" aria-pressed="true">Sound on</button><label>Volume <input id="soundVolume" type="range" min="0" max="1" step="0.05" value="0.65"></label></div></details><button id="settingsCredits" class="settings-credits">Credits</button><p class="setting-note" id="buildVersion">Build: D_FOmhTT</p></div>
+  </dialog>
+  <dialog id="playerSetupDialog" class="setup-dialog" aria-labelledby="playerSetupTitle">
+    <div class="setup-heading"><h1 id="playerSetupTitle">Players</h1><button id="closePlayerSetup" autofocus>Back</button></div>
+    <div class="setup-scroll"><div class="players-setup"><label for="players">Names, separated by commas</label><input id="players" maxlength="160" value="Player 1" autocomplete="off"><div id="playerKits" class="player-kits"></div><p class="privacy">Names and colors are saved on this device.</p></div>
+    </div>
+  </dialog>
+  <dialog id="creditsDialog" class="setup-dialog" aria-labelledby="creditsTitle">
+    <div class="setup-heading"><h1 id="creditsTitle">Credits</h1><button id="closeCredits" autofocus>Back</button></div>
+    <div class="setup-scroll credits-content">
+      <p>Alpine Rush uses original procedural mountains and mapped geographic terrain. Course routes are fictional game recreations, not navigation guidance. Classic+ distant scenery adapts USGS terrain patterns and relief from swisstopo (© swisstopo).</p>
+      <div id="mapSourceDetails"><p id="everestCredit" class="setting-note" hidden></p><p id="raceSourceLink" class="setting-note" hidden><a href="./geo-sources/" target="_blank" rel="noopener">Map data and source credits</a></p></div>
+      <p class="all-source-link"><a href="./geo-sources/" target="_blank" rel="noopener">Map data, sources and licences</a></p>
+    </div>
+  </dialog>
+  <dialog id="topoFullDialog" aria-labelledby="topoFullTitle">
+    <div class="topo-full-header"><div><h2 id="topoFullTitle" data-map-title>Topographic map</h2><p data-map-tip></p></div><button type="button" data-map-close aria-label="Close full map">Close</button></div>
+    <div class="topo-full-viewport"><canvas id="topoFullCanvas" tabindex="0" aria-label="Interactive topographic map. Arrow keys pan; plus and minus zoom; zero fits entire course."></canvas><div class="topo-full-tools" aria-label="Map controls"><button type="button" data-map-zoom="1.4" aria-label="Zoom in">+</button><button type="button" data-map-zoom=".714285714" aria-label="Zoom out">−</button><button type="button" data-map-fit aria-label="Fit entire course">Fit</button><span data-map-scale aria-live="polite">100%</span></div></div>
+    <footer class="topo-full-footer"><span data-map-rock hidden title="Terrain-model exposed rock within the course material map"><i class="topo-key-rock"></i> Exposed rock</span><span data-shared-material hidden><i class="topo-key-ice"></i>Ice</span><span data-shared-material hidden><i class="topo-key-forest"></i>Woodland</span><span>Game terrain • metres • not a navigation map</span></footer>
+  </dialog>
+  <section id="paused" class="pause-panel" hidden><h1>Paused</h1><p id="pauseReason"></p><p id="resumeGesture" class="gesture-prompt" role="status"></p><progress id="resumeGestureProgress" aria-label="Gesture hold" max="1" value="0"></progress><button id="resume" class="primary">Continue</button><div class="button-row"><button id="restart">Restart</button><button id="settings">Courses</button><button id="pauseSettings">Settings</button><button id="pauseTopo">Map</button></div><div id="pauseInputHost"></div></section>
+  <section id="result" class="result-panel" hidden><h1 id="resultTitle">Finish</h1><div id="resultTime" class="result-time"></div><section id="personalRecord" class="personal-record" hidden aria-live="polite" aria-label="Personal best"><strong id="recordHeading" class="record-heading"></strong><div id="recordComparison" class="record-comparison" hidden><span><span id="recordPreviousLabel">Previous</span> <b id="recordPrevious"></b></span><span><span id="recordNewLabel">New</span> <b id="recordNew"></b></span></div><div id="recordImprovement" class="record-improvement" hidden></div></section><p id="resultDetails"></p><p id="resultCourseSet" class="setting-note"></p><p id="nextDestination"></p><p id="resultGesture" class="gesture-prompt" role="status"></p><progress id="resultGestureProgress" aria-label="Gesture hold" max="1" value="0"></progress><p class="retry-gesture">LEFT HAND UP &middot; Retry</p><button id="next" class="primary">Next run</button><div class="button-row"><button id="retry">Retry</button><button id="changeCourse">Courses</button></div><details><summary>Best times</summary><ol id="leaderboard"></ol></details></section>
+
+  <div id="preview" hidden><video id="video" autoplay muted playsinline></video><span id="calibrationLabel"></span><progress id="calibration" max="1" value="0"></progress></div>
+  <div id="touch" aria-label="Touch driving area"></div>
+  <nav id="touchActions" aria-label="Advanced actions"><button data-control="tuck">Tuck</button><button data-control="jump">Jump</button></nav>
+  <svg id="driveFeedback" viewBox="0 0 160 38" aria-label="Steering and braking" role="img">
+    <path id="steerLeft" d="M44 8 L12 19 L44 30 L35 19 Z"/>
+    <path id="steerRight" d="M116 8 L148 19 L116 30 L125 19 Z"/>
+    <g id="brakeCue"><path d="M75 5 L70 7 L55 32 L62 33 Z"/><path d="M85 5 L90 7 L105 32 L98 33 Z"/></g>
+  </svg>
+  <div id="displayStatus" role="status" hidden></div>
+  <div id="routeHint" hidden></div><canvas id="topoMinimap" hidden aria-label="Live course minimap with skier and next gate"></canvas><div id="fpsReadout" hidden aria-hidden="true"><strong id="fpsNumber"></strong><span id="fpsTiming"></span></div>
+
+  <dialog id="help" aria-labelledby="helpTitle">
+    <button id="closeHelp" class="close" aria-label="Close help">Close</button>
+    <h1 id="helpTitle">How to play</h1>
+    <p class="help-intro">Alpine Rush is a downhill skiing time trial. Pass between each pair of flags, dodge trees and rocks, and race to the finish. Find your rhythm across ten mountain courses, from gentle slopes to icy descents.</p>
+    <p class="help-score">Your time includes penalties: <strong>+4 seconds for each missed gate</strong>; a hard crash ends the run. In Forgiving recovery mode a fall adds <strong>+2 seconds</strong> instead. A clean run can beat a faster, messier one.</p>
+
+    <h2>Your first run</h2>
+    <ol class="help-steps">
+      <li><strong>Start easy.</strong> Choose course 1 and Basic mode in Run settings.</li>
+      <li><strong>Set up your camera.</strong> Select Enable camera. Sit or stand where your head, shoulders and raised hands fit in view. Lower your hands and hold still while the game gets ready.</li>
+      <li><strong>Get moving.</strong> Select Start, or hold both hands fully above your head for one second. Lower your hands during the countdown.</li>
+      <li><strong>Lean to turn. Raise one hand to brake.</strong> Lean left or right to steer. Hold either hand above its shoulder to slow down; lower it to release the brake.</li>
+    </ol>
+    <p>Look ahead to the next pair of flags and brake before a tight turn. Steer back the other way to straighten up. Basic mode handles jumps for you.</p>
+
+    <details><summary>Keyboard controls</summary>
+      <dl class="help-controls">
+        <div><dt>A / D or &#8592; / &#8594;</dt><dd>Steer left / right</dd></div>
+        <div><dt>S or &#8595;</dt><dd>Hold to brake</dd></div>
+        <div><dt>Enter</dt><dd>Start, continue, retry a failed run or next run</dd></div>
+        <div><dt>P or Escape</dt><dd>Pause / continue</dd></div>
+        <div><dt>R</dt><dd>Restart this run</dd></div>
+        <div><dt>V</dt><dd>Switch between chase and first-person view</dd></div>
+        <div><dt>C</dt><dd>Recenter camera or phone tilt controls</dd></div>
+      </dl>
+    </details>
+    <details><summary>Playing on a phone</summary>
+      <p><strong>Touch:</strong> drag left or right on the left half of the screen to steer. Hold the right half to brake. You can do both together.</p>
+      <p><strong>Tilt:</strong> select Enable phone tilt in Input &amp; calibration. Hold the phone still in a comfortable position until it is ready. Tilt left or right to steer; bring the top edge toward your face to brake. Use Recenter tilt if you change your grip.</p>
+    </details>
+    <details><summary>Advanced skiing</summary>
+      <p>Choose Advanced in Run settings when you want control over speed and jumps. With the camera, crouch to tuck and gain speed. Raise both hands to make a small hop whenever your skis are on the snow. Raise one hand to brake as usual.</p>
+      <p>On a keyboard, hold <strong>W or &#8593;</strong> to tuck and press <strong>Space</strong> to jump. On a phone, use the <strong>Tuck</strong> and <strong>Jump</strong> buttons.</p>
+    </details>
+    <details><summary>Reading the mountain</summary>
+      <p>The painted line suggests a route; aim between the flags and choose your own way around obstacles. Hard turns shed speed. Ice is slippery, so start turning earlier; deep powder slows you down.</p>
+      <p>Glacier Run: a flashing red trapezoid at the screen edge shows the incoming avalanche side. Brake, beat the slide, or steer away. A direct hit ends the run; settled snow slows you.</p>
+      <p>Freeride: choose a starting point and finish before each run. Only your selected finish ends the timer; pick any line between them. Brake before rough terrain, give exposed rocks room, and avoid landing sideways. A skid can be recovered, but severe or sustained overload causes a fall.</p><p>For more help staying on course, increase Course assistance in Run settings. Lower it as you get comfortable steering.</p>
+    </details>
+    <details><summary>Hands-free camera shortcuts</summary>
+      <p>Hold a gesture until the progress bar fills, then lower your hands.</p>
+      <ul>
+        <li><strong>Both hands above your head:</strong> start, continue, retry a failed run or move to the next run.</li>
+        <li><strong>Left hand raised at the finish:</strong> try the same run again.</li>
+        <li><strong>Palms together:</strong> pause and recenter your position.</li>
+        <li><strong>Wrists crossed:</strong> restart the run.</li>
+      </ul>
+    </details>
+    <details><summary>Playing with friends</summary>
+      <p>Enter up to six names in Players. Everyone completes a run on the same course before the group moves to the next mountain. A failed run must be retried or you may return to Courses. Compare your finishing times, or choose Retry for another attempt. Your best times are saved on this device.</p>
+      <p>You can choose each skier?s colors in Players and adjust their look and movement in Edit body &amp; motion.</p>
+    </details>
+    <p class="privacy">Camera video stays on your device. No microphone is used.</p>
+  </dialog>
+  <dialog id="rigEditor" aria-label="Skier workshop"></dialog>
+</body></html>
+
+
+
+
+
+
+
+
+
