@@ -1,6 +1,6 @@
 {
-  "version": "49f4acb42572a1f199c5d84101278d847aee184c57677a2d2f4c5bf51a0e4546",
-  "buildId": "vv8lya1S",
+  "version": "2e86cb75f4b984e4c5793a6eec962b5632761b4f32cee103948aadb73c1985a5",
+  "buildId": "CVdbgGPX",
   "entries": [
     {
       "path": "assets/alaska-mount-dimond-dem-data-6-rCdzVm.js",
@@ -45,8 +45,8 @@
       "kind": "core"
     },
     {
-      "path": "assets/custom-course-editor-CfI4xO_E.js",
-      "sha256": "610dbeb307793cfce9d3080322c2de15cf6fec4409af40719db8187b46d1e549",
+      "path": "assets/custom-course-editor-Bnbp9NuS.js",
+      "sha256": "9ab2202de1392e25b19f215545ca5d229e0ce02c751205651eb6a3fcc15f4fb5",
       "bytes": 75976,
       "kind": "core"
     },
@@ -57,9 +57,9 @@
       "kind": "geo"
     },
     {
-      "path": "assets/freeride-everest-config-CF39xHW9.js",
-      "sha256": "dd061b59dd169d8ce867ed8faaa00c16e78ba1d981d05a9e2371f98a693620cb",
-      "bytes": 976,
+      "path": "assets/freeride-everest-config-CJYfgbLA.js",
+      "sha256": "ae180eb74912ffa6ceadf2ef82d93525f4a3160d3a6d74e5c9567ca8271a1c6d",
+      "bytes": 978,
       "kind": "geo"
     },
     {
@@ -201,15 +201,15 @@
       "kind": "geo"
     },
     {
-      "path": "assets/index-DXRJZOR3.css",
-      "sha256": "7b6a82109f41fc8cbd8cf924ac36190be357f9476851e2c9616f1e8a3766cd6b",
-      "bytes": 172250,
+      "path": "assets/index-CVdbgGPX.js",
+      "sha256": "f406614d34d55c6beda235884fa4b3244a9c1949d9ad95823cf528f58ba95567",
+      "bytes": 4916696,
       "kind": "core"
     },
     {
-      "path": "assets/index-vv8lya1S.js",
-      "sha256": "5ff6231d3c0001a76260f5db740c90e451d39a89d20850c009b681dad7f2247e",
-      "bytes": 4902390,
+      "path": "assets/index-DXRJZOR3.css",
+      "sha256": "7b6a82109f41fc8cbd8cf924ac36190be357f9476851e2c9616f1e8a3766cd6b",
+      "bytes": 172250,
       "kind": "core"
     },
     {
@@ -261,21 +261,21 @@
       "kind": "geo"
     },
     {
-      "path": "assets/online-game-B-sVQYEv.js",
-      "sha256": "ea9c377a6d72f9e0874987e4473c2ffae99218828c304e03584e5d299abdda4b",
-      "bytes": 81385,
+      "path": "assets/online-game-Btx9rVs3.js",
+      "sha256": "13aedec83a8ae979785f962fb2c3001f2cb29fd7fdbb500f64062b87f08a2e57",
+      "bytes": 94556,
       "kind": "core"
     },
     {
-      "path": "assets/online-game-BT1f0ila.css",
-      "sha256": "e571c3dd1f5635a25c8870c4e05541e9e98e6562fce8a702c4243935993a3a79",
-      "bytes": 15464,
+      "path": "assets/online-game-rWuzvkvT.css",
+      "sha256": "7faff5a91d5d50c9412c53afe81a872eec9cdf13dd36de9c8e341ac634faa3eb",
+      "bytes": 16712,
       "kind": "core"
     },
     {
-      "path": "assets/rig-editor-8ied-pgu.js",
-      "sha256": "8f9a1214b6d9e9d14b3aed423df5b4c1b74e15835cf8e0551b4e2d94a2bcca2b",
-      "bytes": 28209,
+      "path": "assets/rig-editor-uCBoWf5F.js",
+      "sha256": "de9c9a7c212fc5c4df564ecb071ff3a3df4dde1dc142d3e97189426dd4d0bf87",
+      "bytes": 28204,
       "kind": "core"
     },
     {
@@ -424,8 +424,8 @@
     },
     {
       "path": "index.html",
-      "sha256": "8215f569cc0f40590c6bca4fbdfd730e4a481af1600b454af59164a309d8e054",
-      "bytes": 27216,
+      "sha256": "2bd83fe825330a82049672f6bf291c62be1acd633b8d91862497039065bdfcb8",
+      "bytes": 27213,
       "kind": "core"
     },
     {
