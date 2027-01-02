@@ -11,7 +11,7 @@ The `freeride-bec-unified-dem-data.js` payload contains 1773 × 1773 native 2m s
 Rebuild from cached or downloaded hash-verified source tiles:
 
 ```powershell
-python apps/alpine-rush/scripts/prepare-freeride-bec-unified-dem.py --cache <SwissALTI3D-cache>
+python scripts/prepare-freeride-bec-unified-dem.py --cache <SwissALTI3D-cache>
 ```
 
 `bec-unified-sites.json` records the actual selected game markers and permitted-pair constraints. The unified data module is loaded lazily; no second terrain payload is needed for its other aspects.

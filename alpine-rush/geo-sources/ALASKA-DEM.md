@@ -12,7 +12,7 @@
 From the repository root, using Python with `numpy`, `Pillow` and `requests`:
 
 ```
-python apps/alpine-rush/scripts/prepare-alaska-dem.py --cache <local DEM cache folder>
+python scripts/prepare-alaska-dem.py --cache <local DEM cache folder>
 ```
 
 The script downloads two bounded public GeoTIFF crops if not cached, verifies their actual GeoTIFF pixel size, geographic origin, dimensions and numeric elevation validity, then writes compact `src/alaska-dem-data.js`. The generated artifact is approximately 1.97 MB before bundler compression. Source TIFFs are not distributed. The exact HTTP export responses are hashed because the remote elevation service can change over time.
@@ -44,7 +44,7 @@ The additional courses use the same unscaled 5 m terrain. Every local cell is th
 Regenerate the additional terrain assets:
 
 ```
-python apps/alpine-rush/scripts/prepare-alaska-additional-dem.py --cache <local DEM cache folder>
+python scripts/prepare-alaska-additional-dem.py --cache <local DEM cache folder>
 ```
 
 This writes three separately loadable generated modules, one for each new course (roughly 1.53 MB / 1.84 MB / 1.91 MB before compression) and a tiny generated route-length metadata module. Each module pins its public source request URLs and downloaded SHA-256s. Additional courses are loaded on demand: `await preloadAlaskaRoute(id)` then `createAlaskaDEMConfig(id)` synchronously. `alaskaRouteReady(id)` exposes readiness, and `ALASKA_ROUTE_LENGTHS` contains lightweight static metadata. The default Pontoon data remains eagerly available. World sampling accepts the actual course or route config, e.g. `alaskaWorldHeight(x,z,course.dem)`; regional and local collision/render terrain thus select the same geographic data.

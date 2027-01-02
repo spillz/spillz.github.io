@@ -13,12 +13,12 @@ Two fixed Alpine Rush maps share the actual Lone Peak mountain terrain: timed Bi
 
 Python dependencies: numpy, requests, Pillow, tifffile, imagecodecs, pyproj, shapely.
 
-    python apps/alpine-rush/scripts/prepare-lone-peak-dem.py --cache <terrain-cache>
+    python scripts/prepare-lone-peak-dem.py --cache <terrain-cache>
 
 The source manifest scripts/lone-peak-usgs-source-manifest.json pins source URL, ETag, 72 range offsets and SHA-256 hashes, crop SHA-256, coarse regional source response and OSM archive checksum. Verified cached crop regenerates offline. Source credit and license remain in metadata. Output src/geo-lone-peak-data.js is shared by both course variants.
 
 ## Validation
 
-    node --test apps/alpine-rush/tests/lone-peak-geo.test.js
+    node --test tests/lone-peak-geo.test.js
 
 The input paths are regression-test-only waypoint series, not production controls. Race both modes uses measured Couloir and actual mapped Bowl and passes all 5 required zones (~275 s). Actual trajectory 2522 m, ascent 0.14 m, longest shallow 30 m / 5.7 s at 30 m sampling; no prolonged stoppage. Four freeride combinations in both modes, ~181–287 s. Alternate A-Z paths launch from genuine steep snow and produce native ballistic clearance roughly 4.5–7.3 m (1.9–2.2 s air). No terrain deformation or artificial jump. Generated terrain worker LOD transfer measured 48.91 MiB/624 groups, ~1.94 s in a local Node geometry test; not a mobile FPS claim.

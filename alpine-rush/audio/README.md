@@ -13,11 +13,11 @@ These clips are edits of recordings supplied in the repository's root `assets/` 
 | gate-miss | `483598__raclure__wrong.mp3` | 0 / 0.22 s |
 | finish | `456965__funwithsound__short-success-sound-glockenspiel-treasure-video-game.mp3` | 0 / 2.1 s |
 
-Rebuild from the workspace root with FFmpeg on PATH (or set `FFMPEG_PATH` to its executable):
+Rebuild from the repository root with FFmpeg on PATH (or set `FFMPEG_PATH` to its executable):
 
 ```sh
-npm run audio:prepare --workspace=alpine-rush
-npm run audio:check --workspace=alpine-rush
+npm run audio:prepare
+npm run audio:check
 ```
 
 `scripts/prepare-audio.mjs` contains the edit definitions. It high-pass filters and adjusts levels, crossfades the 8-second skiing loop by 400 ms, and fades short effects in/out. `scripts/ice-texture.mjs` averages the spectrum of one steady 320 ms scrape section and holds that spectral envelope across a 5.46-second periodic resynthesis. Seeded phases create a consistent friction texture without switching snippets, repeating stroke envelopes, stereo wandering or fast gain leveling. Ice playback stays at a fixed pitch; speed and carving affect volume only. This replaces the multi-stroke granular edit that sounded uneven despite having no silent gaps. No external sound was downloaded.

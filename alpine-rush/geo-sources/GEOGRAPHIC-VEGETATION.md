@@ -36,12 +36,12 @@ areas. Existing mapped European woodland is handled separately.
 
 To regenerate the pinned source crop from the repository root:
 
-    python apps/alpine-rush/scripts/prepare-geographic-vegetation.py --cache PATH_TO_TILE_CACHE
+    python scripts/prepare-geographic-vegetation.py --cache PATH_TO_TILE_CACHE
 
 The script requires numpy, Pillow, and requests and rejects changed source
 bytes or affine. Run:
 
-    node --test apps/alpine-rush/tests/geographic-vegetation.test.js
+    node --test tests/geographic-vegetation.test.js
 
 The test checks the actual forest source class under every tree, physical
 trunk collision, deterministic bounded placement and full production

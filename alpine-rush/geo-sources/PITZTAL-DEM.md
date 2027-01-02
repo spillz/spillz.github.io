@@ -14,12 +14,12 @@ Two fixed maps share the measured Mittagskogel north face: the timed Wild Face (
 
 Python dependencies: numpy, requests, tifffile, imagecodecs, pyproj, shapely.
 
-    python apps/alpine-rush/scripts/prepare-pitztal-dem.py --cache <terrain-cache>
+    python scripts/prepare-pitztal-dem.py --cache <terrain-cache>
 
 The script uses pinned ranges (77 full-resolution blocks and six overview blocks), decodes raster samples, validates crop and raw woodland hashes, and writes src/geo-pitztal-data.js. A verified cached crop can regenerate offline. Source credits remain in metadata.
 
 ## Validation
 
-    node --test apps/alpine-rush/tests/pitztal-geo.test.js
+    node --test tests/pitztal-geo.test.js
 
 Fixture paths are test control inputs only, never production constraints. Both modes clear all five checkpoints and finish (499.70 s). All eight open launch/finish/control combinations finish (279.91–499.70 s) with ordinary steer/brake controls, zero sustained strong bare-rock travel and native terrain flight. Each variant has 240 source-contained tree colliders. Actual terrain-worker transfer measured 46.56 MiB for 540 groups (before woodland objects), below 192 MiB cap; not measured mobile frame rate. No terrain modified to support tests.

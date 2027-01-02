@@ -22,7 +22,7 @@ The 9 m official Wasserstation underpass is mapped independently by OSM way 6705
 Install Python dependencies `numpy`, `Pillow`, and `requests`, then from repository root:
 
 ```
-python apps/alpine-rush/scripts/prepare-lauberhorn-dem.py --cache <DEM-cache-folder>
+python scripts/prepare-lauberhorn-dem.py --cache <DEM-cache-folder>
 ```
 
 The script verifies every downloaded file against `scripts/lauberhorn-dem-sources.json` SHA-256 hashes, checks native source georeferencing and grid dimensions, derives a compact data module, and samples the unchanged source terrain. The original source TIFFs/XYZ files are not shipped. The race module is loaded only when selected. Terrain renderer and collision sample the same raw raster; no runtime network access is needed.

@@ -23,7 +23,7 @@ The separately provided `scripts/streif-osm-route.json` (ordered 128 source node
 
 ## Rebuild
 
-From `apps/alpine-rush`:
+From the repository root:
 
 ```powershell
 python -m pip install numpy requests tifffile imagecodecs pyproj shapely

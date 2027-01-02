@@ -31,7 +31,7 @@ There is no implied mandatory line. Local slope tests at the destination centres
 From the repository root, using Python with `numpy`, `Pillow` and `requests`:
 
 ```
-python apps/alpine-rush/scripts/prepare-freeride-bec-dem.py --cache <local DEM cache folder>
+python scripts/prepare-freeride-bec-dem.py --cache <local DEM cache folder>
 ```
 
 The script downloads only the pinned files if absent, validates their exact SHA-256, dimensions, data type and pixel size/georeferencing, and writes `src/freeride-bec-dem-data.js`. The generated asset is about 2.10 MB before bundler compression; source TIFFs are not distributed and no live geodata service is required to play. Include the source credit in the published application and any exported terrain image.

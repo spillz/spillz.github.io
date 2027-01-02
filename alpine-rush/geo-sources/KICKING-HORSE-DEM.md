@@ -11,7 +11,7 @@ OpenStreetMap © contributors, [ODbL](https://www.openstreetmap.org/copyright). 
 Reproduce (Python with rasterio, pyproj, numpy):
 
 ```powershell
-python apps/alpine-rush/scripts/prepare-canadian-bc-dem.py --region kicking-horse --cache <cache>
+python scripts/prepare-canadian-bc-dem.py --region kicking-horse --cache <cache>
 ```
 
 Reads only hash-verified bounded source raster windows, not the entire continental COG. The region data is shared between timed and free variants and lazy-loaded (~1.26MB uncompressed).

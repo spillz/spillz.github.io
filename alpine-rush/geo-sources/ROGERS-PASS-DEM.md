@@ -11,7 +11,7 @@ Local geographic raster origin E468720.6096423962 N5672767.436506671. The pinned
 Reproduce (Python with rasterio, pyproj, numpy):
 
 ```powershell
-python apps/alpine-rush/scripts/prepare-canadian-bc-dem.py --region rogers-pass --cache <cache>
+python scripts/prepare-canadian-bc-dem.py --region rogers-pass --cache <cache>
 ```
 
 The preparation script obtains the exact pinned publicly released archive (~246MB) if absent. Game data is under 1 MB before compression and lazy-loaded. No external map request at game runtime.

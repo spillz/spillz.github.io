@@ -48,7 +48,7 @@ any single historical Derby year's timing gates.
 
 ## Reproduce
 
-From apps/alpine-rush, install Python 3 dependencies numpy, Pillow, requests,
+From the repository root, install Python 3 dependencies numpy, Pillow, requests,
 then run:
 
     python scripts/prepare-mapped-parsenn-dem.py --cache PATH_TO_TILE_CACHE
@@ -57,7 +57,7 @@ The script checks all hashes before producing src/mapped-race-parsenn-data.js.
 No live OSM API call is necessary for a reproducible build. Run the route and
 bridge regression tests from the repository root:
 
-    node --test apps/alpine-rush/tests/mapped-race-parsenn.test.js
+    node --test tests/mapped-race-parsenn.test.js
 
 The full production SkiGame Basic and Advanced controller-input regression
 takes a conservative ~21-minute game-time route through all 118 gates with

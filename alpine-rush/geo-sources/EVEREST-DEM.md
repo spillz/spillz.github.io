@@ -44,10 +44,10 @@ Renderer and collision use the same route-specific sampler, `everestWorldHeight(
 From the repository root, after installing Python dependencies `numpy`, `Pillow`, and `requests`:
 
 ```
-python apps/alpine-rush/scripts/prepare-everest-dem.py --cache <local DEM cache folder>
+python scripts/prepare-everest-dem.py --cache <local DEM cache folder>
 ```
 
-The script downloads the four openly licensed COG tiles if absent, validates dimensions/georeferencing, samples terrain, and writes the deterministic, compact `apps/alpine-rush/src/everest-dem-data.js`. The original source TIFFs are not shipped in the game. The generated artifact is about 708 KB before bundler compression. At runtime no external DEM request, API credentials, or imagery service is needed.
+The script downloads the four openly licensed COG tiles if absent, validates dimensions/georeferencing, samples terrain, and writes the deterministic, compact `src/everest-dem-data.js`. The original source TIFFs are not shipped in the game. The generated artifact is about 708 KB before bundler compression. At runtime no external DEM request, API credentials, or imagery service is needed.
 
 ## Everest freeride
 

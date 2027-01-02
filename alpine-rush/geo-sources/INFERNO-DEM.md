@@ -13,7 +13,7 @@ The official event is advertised as 14.9 km with ~1,990 m elevation loss; the ac
 ## Regenerate
 
 ```powershell
-python apps/alpine-rush/scripts/prepare-inferno-dem.py --cache <download-cache>
+python scripts/prepare-inferno-dem.py --cache <download-cache>
 ```
 
 Requires numpy, Pillow, requests. The script refetches missing files from exact pinned source URLs and verifies SHA256 before use. It regenerates `src/mapped-race-inferno-data.js`; no remote request is required by the browser. 

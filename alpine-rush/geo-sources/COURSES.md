@@ -9,8 +9,8 @@ Alpine Rush has 12 generated courses and 43 fixed geographic courses. The latter
 Regenerate the inventory from the source checkout with Node and Python `pyproj` installed:
 
 ```sh
-python apps/alpine-rush/scripts/course-audit.py --output apps/alpine-rush/COURSE_GEOMETRY.md
-python apps/alpine-rush/scripts/course-audit.py --json
+python scripts/course-audit.py --output COURSE_GEOMETRY.md
+python scripts/course-audit.py --json
 ```
 
 The audit samples native DEM every 30 m along the guided gate-center line or straight control-center segments. The latter is a geometric baseline and can cross terrain a player must traverse around. Separate input-only regression pilots use actual game controls, not forced speed or position. Their observed route metrics below are more informative about playability than a straight chord. A flat segment means absolute grade <4%; the longest shallow interval includes ascent and shallow descent. Times reflect conservative test pilots, not records or recommended real skiing speeds.

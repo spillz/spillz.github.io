@@ -17,4 +17,4 @@ A DEM survey of the area found a plausible 2017-style ENE-facing face about 1.1 
 
 Helicopter game drop at X=0, Z=0, initial heading 55° ENE; no pre-recorded track or mandatory gates. Three fictional finish circles: north basin (825,−960; radius 55 m; 972.37 m elevation), glacier bowl (913,−578; radius 65 m; 1043.32 m), east bench (1039,−408; radius 60 m; 1080.28 m). They provide independent descent targets while allowing free routes over the actual topography.
 
-Regenerate using python -B apps/alpine-rush/scripts/prepare-haines-freeride-dem.py --cache <directory> with Python requests, NumPy and Pillow. The pinned checksum checks intentionally stop on source changes. Independent tests: node --test apps/alpine-rush/tests/freeride-haines-dem.test.js.
+Regenerate using python -B scripts/prepare-haines-freeride-dem.py --cache <directory> with Python requests, NumPy and Pillow. The pinned checksum checks intentionally stop on source changes. Independent tests: node --test tests/freeride-haines-dem.test.js.
