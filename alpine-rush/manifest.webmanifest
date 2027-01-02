@@ -5,7 +5,7 @@
   "description": "Ski mountain courses and race your best times.",
   "start_url": "./",
   "scope": "./",
-  "display": "standalone",
+  "display": "fullscreen",
   "background_color": "#183e50",
   "theme_color": "#183e50",
   "icons": [
